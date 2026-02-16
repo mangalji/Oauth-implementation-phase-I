@@ -21,7 +21,7 @@ load_dotenv()
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-#SECRET_KEY = 'django-insecure-zvb6zqg$g!5)e$f)aw#ae4a+i-bjh0(&%^8e#)7483bq#!hxuw'
+
 SECRET_KEY = os.environ.get("SECRET_KEY") 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -184,8 +184,9 @@ else:
 SOCIALACCOUNT_PROVIDERS = {
     "google":{
         "APP":{
-            "client_id": os.environ.get("CLIENT_ID")
-            "secret": os.environ.get("CLIENT_SECRET")
+            "client_id": os.environ.get("CLIENT_ID"),
+            "secret": os.environ.get("CLIENT_SECRET"),
+
             "key":"",
         },
         "SCOPE":[
