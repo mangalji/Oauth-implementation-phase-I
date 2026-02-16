@@ -1,0 +1,22 @@
+from django.urls import path
+from . import views
+from dj_rest_auth.jwt_auth import get_refresh_view
+from dj_rest_auth.registration.views import RegisterView
+from dj_rest_auth.views import LoginView, LogoutView, UserDetailsView
+from rest_framework_simplejwt.views import TokenVerifyView
+from allauth.socialaccount.views import signup
+from authentication.views import GoogleLogin
+
+urlpatterns = [
+    path("register/",RegisterView.as_view(),name="rest-register"),
+    path("login/",LoginView.as_view(),name="rest-login"),
+    path("logout/",LogoutView.as_view(),name="rest-logout"),
+    path("user/",UserDetailsView.as_view(),name="rest-user-details"),
+    path("token/verify/",TokenVerifyView.as_view(),name="token-verify"),
+    path("token/refresh/",get_refresh_view().as_view(),name="token-refresh"),
+    path("google/",GoogleLogin.as_view(),name="google_login"),
+]   
+
+
+# for continue with frontend go ahead with this url
+# https://testdriven.io/blog/django-rest-authjs/
